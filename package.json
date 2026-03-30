@@ -1,0 +1,57 @@
+{
+  "name": "vscode-token-counter",
+  "displayName": "Token Counter",
+  "description": "Shows token count for the active file in the status bar. Instant estimate + exact Anthropic API count.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenCounter.countExact",
+        "title": "Token Counter: Get Exact Count (Anthropic API)"
+      },
+      {
+        "command": "tokenCounter.clearCache",
+        "title": "Token Counter: Clear Cache"
+      }
+    ],
+    "configuration": {
+      "title": "Token Counter",
+      "properties": {
+        "tokenCounter.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API key for exact token counting. Falls back to ANTHROPIC_API_KEY environment variable."
+        },
+        "tokenCounter.model": {
+          "type": "string",
+          "default": "claude-sonnet-4-6",
+          "description": "Claude model used for token counting (affects tokenization)."
+        },
+        "tokenCounter.autoExact": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically fetch exact token count when opening a file or saving (requires API key). Disable to only fetch on click."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}

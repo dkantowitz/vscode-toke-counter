@@ -1,0 +1,32 @@
+  A VS Code extension that shows the token count of your currently open file in the status bar. Useful for keeping track
+  of how much context you're feeding to Claude.
+
+  How it works
+
+  1. Instant estimate — divides character count by 3.5 (shown as ~X tokens). Always available, no API key needed.
+  2. Exact count — calls the Anthropic count_tokens API endpoint (free, no message credits consumed) to get the real
+  token count.
+
+  How to use it
+
+  Install the extension:
+  There's a pre-built .vsix in the repo. Install it in VS Code with:
+  code --install-extension vscode-token-counter-0.1.0.vsix
+
+  Basic usage (no setup): Just open a file — you'll see an estimated token count in the status bar (bottom right).
+
+  For exact counts:
+  - Set your API key via VS Code setting tokenCounter.anthropicApiKey, or have ANTHROPIC_API_KEY in your environment.
+  - Click the token count in the status bar to fetch the exact count on demand.
+  - Or set tokenCounter.autoExact: true to automatically fetch exact counts on file open/save.
+
+  Commands (Ctrl+Shift+P):
+  - Token Counter: Get Exact Count — fetch exact count for current file
+  - Token Counter: Clear Cache — clear cached counts
+
+  Bonus: standalone Python script
+
+  count-tokens.py does the same thing from the command line:
+  python count-tokens.py file1.ts file2.py
+  It prints a table with character count, token count, and chars-per-token ratio. Requires pip install anthropic
+  python-dotenv and ANTHROPIC_API_KEY set.
